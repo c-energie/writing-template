@@ -75,7 +75,7 @@ paste into any chat assistant that has no access to your files.
 | `Preamble/` | Title page, abstract, acknowledgements, AI-use statement, contents |
 | `Sections/<Name>/` | One directory per section: its `.tex`, its `Figures/`, its `tables.tex` and `values.tex` |
 | `Bibliographies/` | `.bib` sources |
-| `setup-nested.sh` | Sets up the nested layout, below; `tests/` holds its test |
+| `setup-nested.sh` | Sets up the nested layout, below; `tests/` holds its test and the sample AI-use values file |
 | `layout.toml` | Written by `setup-nested.sh`; absent until you choose the nested layout |
 
 Sections use `\subfile`, so each one compiles on its own while you draft it.

@@ -88,7 +88,7 @@ inferred.
 | `Bibliographies/` | `.bib` sources |
 | `.doc-publish/` | Publishing state and the document's answering rules. Data, not markup. |
 | `layout.toml` | Present only in the nested layout: names the nested repo's directory and remote |
-| `setup-nested.sh` | Creates, adopts or restores that nested repo. `tests/` holds its test |
+| `setup-nested.sh` | Creates, adopts or restores that nested repo. `tests/` holds its test and the sample AI-use values file |
 
 The template ships with `report`, so the example section opens with `\chapter`. The
 front matter in `Preamble/` builds under any class: it asks `\ifhaschapters` in

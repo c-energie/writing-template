@@ -3,9 +3,10 @@
 #
 #   build    every pull request, and every manual run: `make` in a TeX Live container,
 #            which carries latexmk, biber and makeglossaries. Red if the PDF does not build.
-#            Twice: once as committed, which is the PDF released, and once with
-#            tests/ai_use_values.sample.tex as the AI-use values file, so the statement
-#            is proven both with the file and, in a repo without one, without it.
+#            Three times, for the AI-use statement: as committed, which is the PDF
+#            released; with no Preamble/ai_use_values.tex, so the placeholders still
+#            build once a repo commits one; and with tests/ai_use_values.sample.tex in
+#            its place. A failure in any leg blocks the release.
 #   release  manual runs only, from the Actions tab or the REST workflow_dispatch route:
 #            attaches that PDF to a new pre-release `review-N`, N one more than the highest
 #            existing review-* tag. Nothing stores N; earlier review-N releases are kept, so a
@@ -30,9 +31,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        values: [committed, sample]
+        values: [committed, absent, sample]
     steps:
       - uses: actions/checkout@v4
+
+      - name: Remove the AI-use values file
+        if: matrix.values == 'absent'
+        run: rm -f Preamble/ai_use_values.tex
 
       - name: Use the sample AI-use values file
         if: matrix.values == 'sample'

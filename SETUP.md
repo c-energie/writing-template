@@ -494,8 +494,8 @@ file leaves out shows its placeholder too.
 
 Every value is LaTeX text, so the Runner escapes `_ % & # $` in it. The statement
 supplies the units and labels the range an estimate. `tests/ai_use_values.sample.tex` is
-a complete example with invented figures; the review-PDF build check builds once with it
-in place and once as committed. A document that used no AI can drop the statement by
+a complete example with invented figures; the review-PDF build check builds with it, without
+any values file, and as committed. A document that used no AI can drop the statement by
 deleting its `\subfile{ai_use.tex}` line in `Preamble/preamble.tex`.
 
 ---
@@ -518,8 +518,8 @@ creates a pre-release `review-N` with the PDF attached, named
 - **One run at a time.** Runs queue so two cannot claim the same N, but GitHub keeps only
   one waiting: a third run started meanwhile cancels the one already waiting. Start the
   next after the last has finished.
-- **Every pull request runs the same build** as a check, twice: as committed, and with
-  the sample AI-use values file in place (above). A red check means the document does
+- **Every pull request runs the same build** as a check, three times: as committed,
+  without the AI-use values file, and with the sample one in place (above). A red check means the document does
   not compile; the log of the `make` step names the error.
 
 ---

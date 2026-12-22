@@ -32,6 +32,10 @@ _Avoid_: submodule, child repo, inner repo
 
 ### Front matter
 
+**Runner**:
+The agent harness that builds the document: it picks up review changes as Tickets and writes the AI-use values file.
+_Avoid_: bot, CI
+
 **AI-use statement**:
 The front-matter section after the acknowledgements, saying which models did what, the tooling, the training setting, where the run ledger is, and an estimated energy and carbon range.
 _Avoid_: AI disclosure, AI declaration
