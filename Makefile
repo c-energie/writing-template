@@ -14,7 +14,8 @@ LATEXMK = latexmk -pdf -interaction=nonstopmode -halt-on-error
 
 all: $(MAIN).pdf
 
-# latexmk decides how many passes biber and the glossary need.
+# latexmk decides how many passes biber and the glossary need; latexmkrc tells it how to
+# run makeglossaries.
 $(MAIN).pdf: $(MAIN).tex
 	$(LATEXMK) $(MAIN).tex
 

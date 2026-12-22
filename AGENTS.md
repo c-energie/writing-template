@@ -79,6 +79,7 @@ inferred.
 | `main.tex` | Root: document class, then one `\subfile` per section in reading order |
 | `document_settings.sty` | Packages, `\graphicspath`, bespoke macros |
 | `glossary_terms.tex` | Acronyms and glossary entries (optional) |
+| `latexmkrc` | Tells latexmk to run makeglossaries; without it the acronym list is empty |
 | `Preamble/` | Title page, abstract, acknowledgements, contents |
 | `Sections/<Name>/` | One directory per section: its `.tex`, `Figures/`, `tables.tex`, `values.tex` |
 | `Bibliographies/` | `.bib` sources |
