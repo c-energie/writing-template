@@ -1,0 +1,46 @@
+# One reviewer request, one issue. The review-change label is what the Runner picks up and
+# treats as a Ticket, so it must exist on the repo: GitHub silently drops a form label that
+# does not. A repo stamped from this template does not inherit labels; SETUP.md's
+# "Reviewing" section has the command that creates it.
+name: Review change
+description: Ask for one change to the document, from a review release (review-N).
+title: "[review] "
+labels: [review-change]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **One change per issue.** If you have several, file several: each one is built and
+        checked on its own, and a bundle cannot be half accepted.
+
+        Find the release name on the Releases page, where you downloaded the PDF.
+  - type: input
+    id: release
+    attributes:
+      label: Review release
+      description: The release you read, as named on the Releases page.
+      placeholder: review-2
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Section or page
+      description: Where the text is, so it can be found without searching.
+      placeholder: "§3.2, page 14"
+    validations:
+      required: false
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quoted text
+      description: Copy the words you mean from the PDF, exactly as they appear.
+    validations:
+      required: false
+  - type: textarea
+    id: change
+    attributes:
+      label: What to change
+      description: What should be different, and why if it is not obvious.
+    validations:
+      required: true
