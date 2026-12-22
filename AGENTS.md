@@ -60,6 +60,8 @@ inferred.
    overwritten on the next save. Change the notebook that produced them.
 
 5. **Do not commit the built PDF.** It is stale by definition and conflicts on every push.
+   A PDF attached to a `review-N` release by `.github/workflows/review-pdf.yml` is not
+   committed, so it does not break this rule.
 
 6. **Never describe a figure you have not looked at.** A caption plus a confident
    description is a fabricated result with a real label attached. If asked about a figure,
@@ -109,6 +111,8 @@ make                  # build the PDF locally (Overleaf runs its own toolchain)
 make clean
 make test-setup       # test setup-nested.sh; no network, no TeX
                       # CI runs it on Ubuntu and Windows, plus `shellcheck -s sh` on every *.sh
+gh workflow run review-pdf.yml --ref main   # build in CI, attach to a new review-N pre-release
+                                            # (every PR runs the same build as a check)
 
 # only if the publishing engine is installed:
 doc-publish doctor    # what is set up and what is not — start here

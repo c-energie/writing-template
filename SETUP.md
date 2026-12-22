@@ -461,6 +461,28 @@ and the *figure block* the tooling appended locally can end up duplicated. Pull 
   identically without it. Commit it anyway — losing `notion_manifest.json` makes the next
   sync create a second copy of your entire wiki.
 - **Never commit the built PDF.** It is stale by definition and conflicts on every push.
+  A PDF attached to a GitHub release is not committed, so a review release (below) does
+  not break this rule.
+
+---
+
+## Review releases: a PDF for someone without git
+
+A reviewer who does not use git reads the document as a PDF attached to a GitHub
+pre-release. The workflow `.github/workflows/review-pdf.yml` builds it in a TeX Live
+container, the same `make` as locally, so it needs nothing installed on your machine.
+
+**To make one:** on GitHub, open **Actions → review-pdf → Run workflow**, pick the branch,
+and run it. Or, from a terminal: `gh workflow run review-pdf.yml --ref main`. The run
+creates a pre-release `review-N` with the PDF attached, named
+`<repo>-review-N.pdf`. Send the reviewer the release's link.
+
+- **N is one more than the highest existing `review-*` tag.** Nothing else records it, so
+  deleting the latest release *and its tag* gives its number to the next run. Earlier
+  releases are kept, so a reviewer can compare `review-1` with `review-2`.
+- **A pre-release, not a draft.** A reviewer with triage access cannot see drafts.
+- **Every pull request runs the same build** as a check. A red check means the document
+  does not compile; the log of the `make` step names the error.
 
 ---
 
