@@ -472,10 +472,10 @@ for changes through GitHub's web UI.
 ### Asking for a change
 
 **Issues → New issue → Review change** opens a form
-(`.github/ISSUE_TEMPLATE/review-change.yml`) with four fields: the review release read
-(required, e.g. `review-2`), the section or page, the quoted text, and what to change
-(required). One change per issue; the form says so. Every issue filed through it carries
-the `review-change` label, which the Runner treats as a Ticket.
+(`.github/ISSUE_TEMPLATE/review-change.yml`) asking which review release was read, where,
+and what to change. One change per issue; the form says so. Every issue filed through it
+carries the `review-change` label, which the Runner (the agent harness that builds the
+document) picks up as a Ticket, one unit of work.
 
 **Create the label once, on every repo stamped from this template.** Labels are not copied
 from a template, and GitHub drops a form's label silently when it does not exist:
