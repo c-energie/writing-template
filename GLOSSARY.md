@@ -29,3 +29,13 @@ _Avoid_: parent repo, outer repo
 **Nested repo**:
 In a nested layout, a separate repo with its own remote that lives in a gitignored subdirectory of the host repo.
 _Avoid_: submodule, child repo, inner repo
+
+### Review
+
+**Review release**:
+A GitHub pre-release tagged `review-N` with the built PDF attached, for reviewers who do not use git. Earlier ones are kept for comparison.
+_Avoid_: draft, review build, preview
+
+**Review change**:
+An issue filed through the "Review change" form, asking for one change to the text of a review release, and labelled `review-change`.
+_Avoid_: review comment, feedback issue

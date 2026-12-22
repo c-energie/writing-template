@@ -464,6 +464,28 @@ and the *figure block* the tooling appended locally can end up duplicated. Pull 
 
 ---
 
+## Reviewing
+
+A reviewer does not need git. They read the PDF attached to a `review-N` release and ask
+for changes through GitHub's web UI.
+
+### Asking for a change
+
+**Issues → New issue → Review change** opens a form
+(`.github/ISSUE_TEMPLATE/review-change.yml`) asking which review release was read, where,
+and what to change. One change per issue; the form says so. Every issue filed through it
+carries the `review-change` label, which the Runner (the agent harness that builds the
+document) picks up as a Ticket, one unit of work.
+
+**Create the label once, on every repo stamped from this template.** Labels are not copied
+from a template, and GitHub drops a form's label silently when it does not exist:
+
+```bash
+gh label create review-change --color FBCA04 --description "A reviewer's requested change, from a review-N release"
+```
+
+---
+
 ## Publishing
 
 Only relevant if you want more than the PDF.
