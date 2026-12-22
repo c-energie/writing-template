@@ -27,6 +27,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Until init.py has run, \title{<<DOCUMENT_TITLE>>} is not valid LaTeX: the
+      # underscore is a "Missing $". Stand-ins for this checkout only, never committed; a
+      # stamped repo has no placeholders and skips this.
+      - name: Stand in for unstamped placeholders
+        run: |
+          files=$(grep -rlF -e '<<DOCUMENT_TITLE>>' -e '<<AUTHOR>>' --include='*.tex' --include='*.sty' . || true)
+          [ -z "$files" ] && exit 0
+          echo "::notice::unstamped template, placeholders replaced for this build: $files"
+          # shellcheck disable=SC2086 # one path per word; template paths have no spaces
+          sed -i -e 's|<<DOCUMENT_TITLE>>|Untitled (template not yet stamped)|g' \
+                 -e 's|<<AUTHOR>>|Author|g' $files
+
       - name: make
         run: make
 
