@@ -481,6 +481,9 @@ creates a pre-release `review-N` with the PDF attached, named
   deleting the latest release *and its tag* gives its number to the next run. Earlier
   releases are kept, so a reviewer can compare `review-1` with `review-2`.
 - **A pre-release, not a draft.** A reviewer with triage access cannot see drafts.
+- **One run at a time.** Runs queue so two cannot claim the same N, but GitHub keeps only
+  one waiting: a third run started meanwhile cancels the one already waiting. Start the
+  next after the last has finished.
 - **Every pull request runs the same build** as a check. A red check means the document
   does not compile; the log of the `make` step names the error.
 

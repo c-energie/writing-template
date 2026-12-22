@@ -31,7 +31,9 @@ analysis-template ──figures/tables──> THIS REPO ──ingest──> doc-
 This repository contains **no Python and no build system beyond a Makefile.** Do not add
 either. Two scripts are the deliberate exceptions, so do not remove either as a violation:
 `init.py`, which fills the placeholders once and deletes itself, and `setup-nested.sh`, a
-POSIX sh script that sets up the nested layout, with its test under `tests/`. The
+POSIX sh script that sets up the nested layout, with its test under `tests/`.
+`latexmkrc` is not a third: it is latexmk's configuration for the Makefile's build, so
+that `make` runs makeglossaries. The
 two companion repositories locate this one through the `DOC_REPO` environment variable;
 nothing here imports their code and nothing here should.
 
@@ -112,8 +114,9 @@ make                  # build the PDF locally (Overleaf runs its own toolchain)
 make clean
 make test-setup       # test setup-nested.sh; no network, no TeX
                       # CI runs it on Ubuntu and Windows, plus `shellcheck -s sh` on every *.sh
-gh workflow run review-pdf.yml --ref main   # build in CI, attach to a new review-N pre-release
-                                            # (every PR runs the same build as a check)
+gh workflow run review-pdf.yml --ref main
+                      # build in CI, attach the PDF to a new review-N pre-release;
+                      # every PR runs the same build as a check
 
 # only if the publishing engine is installed:
 doc-publish doctor    # what is set up and what is not — start here

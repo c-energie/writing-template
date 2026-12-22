@@ -29,7 +29,8 @@ jobs:
 
       # Until init.py has run, \title{<<DOCUMENT_TITLE>>} is not valid LaTeX: the
       # underscore is a "Missing $". Stand-ins for this checkout only, never committed; a
-      # stamped repo has no placeholders and skips this.
+      # stamped repo has no placeholders and skips this. The tokens are init.py's
+      # PLACEHOLDERS: a new one there needs a line here. GNU grep and sed: the container's.
       - name: Stand in for unstamped placeholders
         run: |
           files=$(grep -rlF -e '<<DOCUMENT_TITLE>>' -e '<<AUTHOR>>' --include='*.tex' --include='*.sty' . || true)
@@ -72,7 +73,10 @@ jobs:
       - name: Next review-N
         id: next
         run: |
-          last=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/review-" --jq '.[].ref' |
+          # On its own line so a failed call stops the step instead of reading as "no
+          # tags yet" and colliding with review-1.
+          refs=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/review-" --jq '.[].ref')
+          last=$(printf '%s\n' "$refs" |
             sed -n 's|^refs/tags/review-\([0-9][0-9]*\)$|\1|p' | sort -n | tail -n 1)
           n=$(( ${last:-0} + 1 ))
           echo "tag=review-$n" >> "$GITHUB_OUTPUT"
