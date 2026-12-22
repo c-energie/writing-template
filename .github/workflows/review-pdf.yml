@@ -1,0 +1,95 @@
+# The one place this document's LaTeX build is proven: Overleaf runs its own toolchain and
+# the sandcastle image carries no TeX. Two jobs:
+#
+#   build    every pull request, and every manual run: `make` in a TeX Live container,
+#            which carries latexmk, biber and makeglossaries. Red if the PDF does not build.
+#   release  manual runs only, from the Actions tab or the REST workflow_dispatch route:
+#            attaches that PDF to a new pre-release `review-N`, N one more than the highest
+#            existing review-* tag. Nothing stores N; earlier review-N releases are kept, so a
+#            reviewer can compare. A pre-release, not a draft, because reviewers have triage
+#            access only and cannot see drafts.
+#
+# A release asset is not a committed PDF: AGENTS.md rule 5 is about the repository's history.
+name: review-pdf
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # A frozen TeX Live year, not `latest`, whose packages move under the document.
+    container: texlive/texlive:TL2025-historic
+    steps:
+      - uses: actions/checkout@v4
+
+      # Until init.py has run, \title{<<DOCUMENT_TITLE>>} is not valid LaTeX: the
+      # underscore is a "Missing $". Stand-ins for this checkout only, never committed; a
+      # stamped repo has no placeholders and skips this. The tokens are init.py's
+      # PLACEHOLDERS: a new one there needs a line here. GNU grep and sed: the container's.
+      - name: Stand in for unstamped placeholders
+        run: |
+          files=$(grep -rlF -e '<<DOCUMENT_TITLE>>' -e '<<AUTHOR>>' --include='*.tex' --include='*.sty' . || true)
+          [ -z "$files" ] && exit 0
+          echo "::notice::unstamped template, placeholders replaced for this build: $files"
+          # shellcheck disable=SC2086 # one path per word; template paths have no spaces
+          sed -i -e 's|<<DOCUMENT_TITLE>>|Untitled (template not yet stamped)|g' \
+                 -e 's|<<AUTHOR>>|Author|g' $files
+
+      - name: make
+        run: make
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf
+          path: main.pdf
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # Two runs at once would both read the same highest tag and race for one N.
+    concurrency:
+      group: review-release
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pdf
+
+      # N comes from the tags themselves. A review-* tag that is not review-<digits> is
+      # ignored rather than allowed to break the arithmetic.
+      - name: Next review-N
+        id: next
+        run: |
+          # On its own line so a failed call stops the step instead of reading as "no
+          # tags yet" and colliding with review-1.
+          refs=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/review-" --jq '.[].ref')
+          last=$(printf '%s\n' "$refs" |
+            sed -n 's|^refs/tags/review-\([0-9][0-9]*\)$|\1|p' | sort -n | tail -n 1)
+          n=$(( ${last:-0} + 1 ))
+          echo "tag=review-$n" >> "$GITHUB_OUTPUT"
+          echo "review-$n (highest existing: ${last:-none})"
+
+      # The asset is named for the repo and the round, so a reviewer's downloads folder
+      # tells two rounds apart.
+      - name: Create the pre-release
+        env:
+          TAG: ${{ steps.next.outputs.tag }}
+        run: |
+          pdf="${GH_REPO#*/}-$TAG.pdf"
+          mv main.pdf "$pdf"
+          gh release create "$TAG" "$pdf" --prerelease --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --notes "Review copy built from $GITHUB_SHA on \`$GITHUB_REF_NAME\`. Download the PDF below."
