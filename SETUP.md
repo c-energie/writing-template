@@ -256,7 +256,9 @@ only that one edit.
   end. Move the `\subfile{acknowledgements.tex}` line out of `Preamble/preamble.tex` and
   into `main.tex`, after the last section, with the path changed to
   `Preamble/acknowledgements.tex`. That move is not automated, because where they go is
-  the journal's decision.
+  the journal's decision. The AI-use statement follows them: move its
+  `\subfile{ai_use.tex}` line too, as `Preamble/ai_use.tex`, unless the journal places
+  it elsewhere.
 - **A journal class usually brings its own front matter.** Many supply their own
   `\title`, `\author`, `\maketitle`, affiliation and abstract macros, which take the
   place of the template's. Where the class's instructions differ from
@@ -466,6 +468,38 @@ and the *figure block* the tooling appended locally can end up duplicated. Pull 
 
 ---
 
+## The AI-use statement
+
+Every document carries an AI-use statement after the acknowledgements,
+`Preamble/ai_use.tex`. It says which models did what, the tooling, that model training
+was off on the Runner account, where the run ledger is, and an estimated energy and
+carbon range. None of those is typed by hand. The Runner generates
+`Preamble/ai_use_values.tex`, one `\newcommand` per macro below, and
+`document_settings.sty` loads it with `\InputIfFileExists`. Commit the file: Overleaf
+builds only what is tracked. Never edit it by hand.
+
+The file is optional, and so is each macro in it. Without the file the document still
+builds, and the statement shows a `[TODO: ...]` placeholder for every value; a macro the
+file leaves out shows its placeholder too.
+
+| Macro | Holds | Form |
+|---|---|---|
+| `\aiUseModels` | Which models did what | One or more full sentences |
+| `\aiUseTooling` | The agent harness and the Runner | A noun phrase, after "The work ran through" |
+| `\aiUseTraining` | That model training was switched off on the Runner account | One full sentence |
+| `\aiUseLedger` | Where the run ledger is | A `\url{...}` or a path |
+| `\aiUseEnergyLow`, `\aiUseEnergyHigh` | The energy range | Plain numbers, in kWh |
+| `\aiUseCarbonLow`, `\aiUseCarbonHigh` | The carbon range | Plain numbers, in kg CO2e |
+| `\aiUseEstimateMethod` | The estimation method | A noun phrase, e.g. `EcoLogits 0.9` |
+
+Every value is LaTeX text, so the Runner escapes `_ % & # $` in it. The statement
+supplies the units and labels the range an estimate. `tests/ai_use_values.sample.tex` is
+a complete example with invented figures; the review-PDF build check builds with it, without
+any values file, and as committed. A document that used no AI can drop the statement by
+deleting its `\subfile{ai_use.tex}` line in `Preamble/preamble.tex`.
+
+---
+
 ## Review releases: a PDF for someone without git
 
 A reviewer who does not use git reads the document as a PDF attached to a GitHub
@@ -484,8 +518,9 @@ creates a pre-release `review-N` with the PDF attached, named
 - **One run at a time.** Runs queue so two cannot claim the same N, but GitHub keeps only
   one waiting: a third run started meanwhile cancels the one already waiting. Start the
   next after the last has finished.
-- **Every pull request runs the same build** as a check. A red check means the document
-  does not compile; the log of the `make` step names the error.
+- **Every pull request runs the same build** as a check, three times: as committed,
+  without the AI-use values file, and with the sample one in place (above). A red check means the document does
+  not compile; the log of the `make` step names the error.
 
 ---
 

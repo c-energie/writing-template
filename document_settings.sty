@@ -60,6 +60,29 @@
 % Never edit a values.tex by hand. It is generated, and save_value rewrites it.
 \InputIfFileExists{Sections/Example/values.tex}{}{}
 
+% --- AI-use values ----------------------------------------------------------
+% The AI-use statement (Preamble/ai_use.tex) reads its figures from
+% Preamble/ai_use_values.tex, which the Runner generates and which, like a
+% section's values.tex, is never edited by hand. Unlike a section's values, the
+% file is optional all the way down: the statement is in every document, so with
+% no file it must still build, and each macro the file does not define falls back
+% to a visible [TODO] placeholder below rather than an undefined control sequence.
+% The file is read first, so its \newcommand wins over the \providecommand.
+% SETUP.md lists the macros; tests/ai_use_values.sample.tex is a complete example.
+% The log line says whether the file was found; CI's build check looks for it.
+\InputIfFileExists{Preamble/ai_use_values.tex}
+  {\PackageInfo{document_settings}{AI-use values file read}}{}
+\newcommand{\aiUsePlaceholder}[1]{[TODO: #1, from ai\_use\_values.tex]}
+\providecommand{\aiUseModels}{\aiUsePlaceholder{which models did what}}
+\providecommand{\aiUseTooling}{\aiUsePlaceholder{the agent harness and the Runner}}
+\providecommand{\aiUseTraining}{\aiUsePlaceholder{model training on the Runner account}}
+\providecommand{\aiUseLedger}{\aiUsePlaceholder{where the run ledger is}}
+\providecommand{\aiUseEnergyLow}{\aiUsePlaceholder{energy low}}
+\providecommand{\aiUseEnergyHigh}{\aiUsePlaceholder{energy high}}
+\providecommand{\aiUseCarbonLow}{\aiUsePlaceholder{carbon low}}
+\providecommand{\aiUseCarbonHigh}{\aiUsePlaceholder{carbon high}}
+\providecommand{\aiUseEstimateMethod}{\aiUsePlaceholder{the estimation method}}
+
 % --- document class ---------------------------------------------------------
 % The front matter in Preamble/ has to build under report, book, an institutional
 % thesis class, article, or a journal class. Only the first three have \chapter,

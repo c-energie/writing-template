@@ -1,0 +1,23 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+% The figures in this statement are not typed by hand. Each \aiUse... macro comes
+% from Preamble/ai_use_values.tex, which the Runner generates, and shows a [TODO]
+% placeholder until it does. document_settings.sty loads the file and defines the
+% placeholders; SETUP.md lists the macros. A document that used no AI at all can
+% drop this statement: delete its \subfile line in preamble.tex.
+
+\frontmatterheading{AI-use statement}
+
+Generative AI was used in preparing this document. \aiUseModels{}
+
+The work ran through \aiUseTooling{}. \aiUseTraining{} Every model call is
+recorded in the run ledger at \aiUseLedger{}.
+
+The energy used by those calls is estimated at
+\aiUseEnergyLow{}--\aiUseEnergyHigh{}~kWh, or
+\aiUseCarbonLow{}--\aiUseCarbonHigh{}~kg~CO\textsubscript{2}e, with
+\aiUseEstimateMethod{}. These figures are an estimate from a model of inference
+energy, not a measurement.
+
+\end{document}

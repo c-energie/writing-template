@@ -58,8 +58,9 @@ inferred.
    That is how the analysis tooling knows a figure is already placed; break it and
    re-running a notebook appends a duplicate block.
 
-4. **Do not hand-edit `tables.tex` or `values.tex`.** Both are generated. Edits are
-   overwritten on the next save. Change the notebook that produced them.
+4. **Do not hand-edit `tables.tex`, `values.tex` or `Preamble/ai_use_values.tex`.** All
+   are generated. Edits are overwritten on the next save. Change the notebook that
+   produced them, or for the AI-use values, the Runner.
 
 5. **Do not commit the built PDF.** It is stale by definition and conflicts on every push.
    A PDF attached to a `review-N` release by `.github/workflows/review-pdf.yml` is not
@@ -82,12 +83,12 @@ inferred.
 | `document_settings.sty` | Packages, `\graphicspath`, bespoke macros |
 | `glossary_terms.tex` | Acronyms and glossary entries (optional) |
 | `latexmkrc` | Tells latexmk to run makeglossaries; without it the acronym list is empty |
-| `Preamble/` | Title page, abstract, acknowledgements, contents |
+| `Preamble/` | Title page, abstract, acknowledgements, AI-use statement, contents |
 | `Sections/<Name>/` | One directory per section: its `.tex`, `Figures/`, `tables.tex`, `values.tex` |
 | `Bibliographies/` | `.bib` sources |
 | `.doc-publish/` | Publishing state and the document's answering rules. Data, not markup. |
 | `layout.toml` | Present only in the nested layout: names the nested repo's directory and remote |
-| `setup-nested.sh` | Creates, adopts or restores that nested repo. `tests/` holds its test |
+| `setup-nested.sh` | Creates, adopts or restores that nested repo. `tests/` holds its test and the sample AI-use values file |
 
 The template ships with `report`, so the example section opens with `\chapter`. The
 front matter in `Preamble/` builds under any class: it asks `\ifhaschapters` in
